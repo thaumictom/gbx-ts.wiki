@@ -58,6 +58,6 @@ From the `metadata` object
 * `xml` String
 
 # Methods
-* readGbx(Uint8Array)
-* deformat(String)
-* toBase64(Uint8Array)
+* `readGbx(Uint8Array)`
+* `deformat(String)`
+* `toBase64(Uint8Array)`
