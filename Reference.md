@@ -1,3 +1,4 @@
+# From the metadata object
 * `authorLogin` String
 * `authorNickname` String
 * `authorZone` String
@@ -54,3 +55,8 @@
 * `mapTarget.y` String
 > 
 * `xml` String
+
+# Methods
+* readGbx(Uint8Array)
+* deformat(String)
+* toBase64(Uint8Array)
