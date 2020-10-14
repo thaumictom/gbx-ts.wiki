@@ -20,7 +20,7 @@ var GBX = new GBX({
 ## options
 | Name | Type | Default | Description |
 |-|-|-|-|
-| data | Uint8Array |  | The array gbx.js should parse |
+| data | Uint8Array | | **Required**. The byte array gbx.js should parse. |
 | thumbnail | boolean / String | false | Whether the thumbnail should be included or skipped. While `true` is not much slower, it will include a large `Uint8Array`. Since a base 64 string is far more useful `"base64"` will convert the `Uint8Array` to a base 64 string, **however** note that it is **significantly** slower.  |
 | onParse | function |  | See [onParse](#onparsemetadata-errormsg-timeelapsed) |
 
