@@ -1,4 +1,4 @@
-# Home
+Home
 GBX Reference
 API
 Examples
