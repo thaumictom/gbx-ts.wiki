@@ -1,7 +1,7 @@
 <table>
 <tr>
 <th align="left">
-<img width="10000">
+<img src="https://i.imgur.com/f2rEOMO.png" width="10000" height="auto">
 <a href="Home">
 Home
 </a>
