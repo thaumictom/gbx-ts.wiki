@@ -11,8 +11,8 @@ Create a GBX instance
 var GBX = new GBX({
     data: myInput,
     thumbnail: "base64",
-    onParse: function(meta) {
-        console.log(meta);
+    onParse: function(metadata) {
+        console.log(metadata);
     }
 });
 ```
