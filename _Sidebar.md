@@ -2,11 +2,16 @@
 <tr>
 <th align="left">
 <img src="https://i.imgur.com/f2rEOMO.png" width="10000" height="auto">
+</th>
+</tr>
+<tr>
+<td>
 <a href="Home">
 Home
 </a>
-</th>
+</td>
 </tr>
+<tr>
 <tr>
 <td>
 <a href="API">
