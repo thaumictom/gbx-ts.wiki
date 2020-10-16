@@ -1,61 +1,362 @@
 ### For *.Map.Gbx
-* `authorLogin` String - *ManiaPlanet:* login of the map author, *Trackmania®:* 22 character long base 62 string
-* `authorNickname` String - *ManiaPlanet:* nickname with formatting, *Trackmania Turbo & Trackmania®:* Uplay username 
-* `authorZone` String - zone of the map author divided with `|`
-* `authorVersion` Number - **obsolete** feature, always `0`
-* `authorExtraInfo` String - **obsolete** feature, always `""`
-* `authorScore` Number - **deprecated** feature, used for TrackMania United Stunts mode, always `0`
->
-* `authorTime` Number - Author time in ms
-* `goldTime` Number - Gold time in ms
-* `silverTime` Number - Silver time in ms
-* `bronzeTime` Number - Bronze time in ms
-> 
-* `mapName` String
-* `mapNameD` String - the map name deformatted
-* `mapStyle` String - **obsolete** feature, empty
-* `mapType` String - usually `"Race"`, `Trackmania\Race` in older versions
-> 
-* `comments` String - map comments
-* `cost` Number - copper size or display cost
-* `editorMode` Number - 0: Advanced editor, 1: Simple editor, 2: Advanced editor with ghost blocks
-> 
-* `nbCheckpoints` Number
-* `nbLaps` Number - default is `1`, even if not multilap
-* `isMultilap` Boolean
-> 
-* `decoration`
-* `decoration.id` String - Mood
-* `decoration.collection` String / Number - Environment, use [this table](https://github.com/ThaumicTom/gbx.js/wiki/GBX-Reference#Collection-IDs) for reference or when this value returns a number
-* `decoration.author` String - Author of the environment
-> 
-* `mapInfo` 
-* `mapInfo.id` String - Map UID
-* `mapInfo.collection` String / Number - Environment, same as `decoration.collection`, except `Stadium256` is `Stadium®`
-* `mapInfo.author` String - Same as `authorLogin`
-> 
-* `titleUID` String - TMStadium, TMValley, TMCanyon, TMLagoon or SMStorm: offical ManiaPlanet titlepacks, TMCE@nadeolabs or TMTurbo@nadeolabs: Trackmania Turbo, \<Name\>@\<Author\> for custom titlepacks and Trackmania: Trackmania®
-> 
-* `trackType` Number - 0: Race, 1: Platform, 2: Puzzle, 3: Crazy, 4: Shortcut, 5: Stunts, 6: Script
-> 
-* `lightmapCacheUID` String - 12 character long base 64 string
-* `lightmapVersion` Number - 0: Shadows not calculated, 6: TrackMania Turbo / ManiaPlanet 3 calculation engine version, 7: ManiaPlanet 4+ calculation engine version, 8: Trackmania® calculation engine version
-> 
-* `locked` Boolean - **obsolete** feature, used by Virtual Skipper to lock the map parameters, always false
-* `password` String - **obsolete** feature, empty
-> 
-* `mapOrigin` - **obsolete** feature, used by TrackMania Original
-* `mapOrigin.x` String - always `"0.00"`
-* `mapOrigin.y` String - always `"0.00"`
-* `mapTarget` - **obsolete** feature, used by TrackMania Original
-* `mapTarget.x` String - always `"0.00"`
-* `mapTarget.y` String - always `"0.00"`
-> 
-* `xml` String - the entire readable header data in one string, includes embedded locators for signs or horns
->
-If the `thumbnail` option is set, else this will not be available:
-* `thumbnail` Uint8Array / String - [read more about when what data type applies](https://github.com/ThaumicTom/gbx.js/wiki/API#Thumbnail), the String type is always a base 64 string
-* `thumbnailSize` Number - thumbnail size in bytes
+<table>
+<thead>
+  <tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th colspan="2">Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td rowspan="3">authorLogin</td>
+    <td rowspan="3">String</td>
+    <td>Maniaplanet</td>
+    <td>Login of the map author</td>
+  </tr>
+  <tr>
+    <td>Trackmania Turbo</td>
+    <td>24 character long base 64 string</td>
+  </tr>
+  <tr>
+    <td>Trackmania®</td>
+    <td>22 character long base 62 string</td>
+  </tr>
+  <tr>
+    <td rowspan="3">authorNickname</td>
+    <td rowspan="3">String</td>
+    <td>Maniaplanet</td>
+    <td>Nickname with formatting</td>
+  </tr>
+  <tr>
+    <td>Trackmania Turbo</td>
+    <td rowspan="2">Uplay username</td>
+  </tr>
+  <tr>
+    <td>Trackmania®</td>
+  </tr>
+  <tr>
+    <td>authorName</td>
+    <td>String</td>
+    <td colspan="2">[UnsureAboutImplementation] Login of the map author or nickname deformatted</td>
+  </tr>
+  <tr>
+    <td>authorZone</td>
+    <td>String</td>
+    <td>Zone of the author divided with |</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>authorVersion</td>
+    <td>Number</td>
+    <td>Obsolete</td>
+    <td>Always 0</td>
+  </tr>
+  <tr>
+    <td>authorExtraInfo</td>
+    <td>String</td>
+    <td>Obsolete</td>
+    <td>Empty</td>
+  </tr>
+  <tr>
+    <td>authorScore</td>
+    <td>Number</td>
+    <td>Deprecated</td>
+    <td>For Trackmania United only</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>authorTime</td>
+    <td>Number</td>
+    <td colspan="2">Author time in ms</td>
+  </tr>
+  <tr>
+    <td>goldTime</td>
+    <td>Number</td>
+    <td colspan="2">Gold time in ms</td>
+  </tr>
+  <tr>
+    <td>silverTime</td>
+    <td>Number</td>
+    <td colspan="2">Silver time in ms</td>
+  </tr>
+  <tr>
+    <td>bronzeTime</td>
+    <td>Number</td>
+    <td colspan="2">Bronze time in ms</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>mapName</td>
+    <td>String</td>
+    <td colspan="2">Map name</td>
+  </tr>
+  <tr>
+    <td>mapNameD</td>
+    <td>String</td>
+    <td colspan="2">Map name deformatted</td>
+  </tr>
+  <tr>
+    <td>mapStyle</td>
+    <td>String</td>
+    <td>Obsolete</td>
+    <td>Empty</td>
+  </tr>
+  <tr>
+    <td>mapType</td>
+    <td>String</td>
+    <td colspan="2">Usually "Race" or "Trackmania\Race" in older versions<br>(better documentation required)</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>comments</td>
+    <td>String</td>
+    <td colspan="2">Map comments</td>
+  </tr>
+  <tr>
+    <td>cost</td>
+    <td>Number</td>
+    <td colspan="2">Copper size / Display cost</td>
+  </tr>
+  <tr>
+    <td rowspan="3">editorMode</td>
+    <td rowspan="3">Number</td>
+    <td>0</td>
+    <td>Advanced editor</td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Simple editor</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Advanced editor with ghost blocks</td>
+  </tr>
+  <tr>
+    <td>isSimpleEdtior</td>
+    <td>Boolean</td>
+    <td colspan="2">[UnsureAboutImplementation] false if advanced, true if simple</td>
+  </tr>
+  <tr>
+    <td>hasGhostBlocks</td>
+    <td>Boolean</td>
+    <td colspan="2">[UnsureAboutImplementation] false if it does not, true if it does</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>nbCheckpoints</td>
+    <td>Number</td>
+    <td colspan="2">Amount of checkpoints</td>
+  </tr>
+  <tr>
+    <td>nbLaps</td>
+    <td>Number</td>
+    <td colspan="2">Amount of laps</td>
+  </tr>
+  <tr>
+    <td>isMultilap</td>
+    <td>Boolean</td>
+    <td colspan="2">Whether map is multilap</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>decoration</td>
+    <td>Object</td>
+    <td colspan="2"></td>
+  </tr>
+  <tr>
+    <td>decoration.id</td>
+    <td>String</td>
+    <td colspan="2">Mood of the map but in e.g. Day48 format</td>
+  </tr>
+  <tr>
+    <td rowspan="2">decoration.collection</td>
+    <td>String</td>
+    <td colspan="2">Map environment</td>
+  </tr>
+  <tr>
+    <td>Number</td>
+    <td colspan="2">Not implemented map, use (this table) for reference</td>
+  </tr>
+  <tr>
+    <td>decoration.author</td>
+    <td>String</td>
+    <td colspan="2">Author of the environment</td>
+  </tr>
+  <tr>
+    <td>mapInfo</td>
+    <td colspan="3">Object</td>
+  </tr>
+  <tr>
+    <td>mapInfo.id</td>
+    <td>String</td>
+    <td colspan="2">Map UID</td>
+  </tr>
+  <tr>
+    <td rowspan="2">mapInfo.collection</td>
+    <td>String</td>
+    <td colspan="2">Map environment</td>
+  </tr>
+  <tr>
+    <td>Number</td>
+    <td colspan="2">Not implemented map, use (this table) for reference</td>
+  </tr>
+  <tr>
+    <td>mapInfo.author</td>
+    <td>String</td>
+    <td colspan="2">Map author (same as authorLogin)</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>titleUID</td>
+    <td>String</td>
+    <td colspan="2">TMStadium, TMValley, TMCanyon, TMLagoon or SMStorm: offical ManiaPlanet titlepacks, <br>TMCE@nadeolabs or TMTurbo@nadeolabs: Trackmania Turbo, <br>(name)@(author) for custom titlepacks and Trackmania: Trackmania®</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td rowspan="7">trackType</td>
+    <td rowspan="7">Number</td>
+    <td>0</td>
+    <td>Race</td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Platform</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Puzzle</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Crazy</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Shortcut</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Stunts</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Script</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>lightmapCacheUID</td>
+    <td>String</td>
+    <td colspan="2">12 character long base 64 string</td>
+  </tr>
+  <tr>
+    <td rowspan="4">lightmapVersion</td>
+    <td rowspan="4">Number</td>
+    <td>0</td>
+    <td>Shadows not calculated</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Trackmania Turbo or Maniaplanet 3 calculation engine version</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Maniaplanet 4+ calculation engine version</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Trackmania® calculation engine version</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>locked</td>
+    <td>Boolean</td>
+    <td>Obsolete</td>
+    <td>Virtual Skipper feature to lock the map parameters, always false</td>
+  </tr>
+  <tr>
+    <td>password</td>
+    <td>String</td>
+    <td>Obsolete</td>
+    <td>Empty</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>mapOrigin</td>
+    <td colspan="3">Object</td>
+  </tr>
+  <tr>
+    <td>mapOrigin.x</td>
+    <td rowspan="2">String</td>
+    <td rowspan="2">Obsolete</td>
+    <td rowspan="2">Trackmania Original feature, always "0.00"</td>
+  </tr>
+  <tr>
+    <td>mapOrigin.y</td>
+  </tr>
+  <tr>
+    <td>mapTarget</td>
+    <td colspan="3">Object</td>
+  </tr>
+  <tr>
+    <td>mapTarget.x</td>
+    <td rowspan="2">String</td>
+    <td rowspan="2">Obsolete</td>
+    <td rowspan="2">Trackmania Original feature, always "0.00"</td>
+  </tr>
+  <tr>
+    <td>mapTarget.y</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>xml</td>
+    <td>String</td>
+    <td colspan="2">The entire readable header data in one string, includes embedded locators for signs or horns</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>thumbnail</td>
+    <td>Uint8Array</td>
+    <td>(thumbnail: true)</td>
+    <td>Thumbnail stored as Uint8Array</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>String</td>
+    <td>(thumbnail: "base64")</td>
+    <td>Thumbnail stored as base 64 string</td>
+  </tr>
+  <tr>
+    <td>thumbnailSize</td>
+    <td>Number</td>
+    <td colspan="2">Requires thumbnail option to not be false, thumbnail size in bytes</td>
+  </tr>
+</tbody>
+</table>
 
 ### For *.Replay.Gbx
 * `authorLogin` String - *ManiaPlanet:* login of the replay author, *Trackmania®:* 22 character long base 62 string
