@@ -1,3 +1,4 @@
+(WIP)
 ### For *.Map.Gbx
 <table>
 <thead>
@@ -43,8 +44,7 @@
   <tr>
     <td>authorZone</td>
     <td>String</td>
-    <td>Zone of the author divided with |</td>
-    <td></td>
+    <td colspan="2">Zone of the author divided with |</td>
   </tr>
   <tr>
     <td>authorVersion</td>
