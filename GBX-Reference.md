@@ -1,5 +1,4 @@
-(WIP)
-### For *.Map.Gbx
+## For *.Map.Gbx
 <table>
 <thead>
   <tr>
@@ -35,11 +34,6 @@
   </tr>
   <tr>
     <td>Trackmania®</td>
-  </tr>
-  <tr>
-    <td>authorName</td>
-    <td>String</td>
-    <td colspan="2">[UnsureAboutImplementation] Login of the map author or nickname deformatted</td>
   </tr>
   <tr>
     <td>authorZone</td>
@@ -96,11 +90,6 @@
     <td colspan="2">Map name</td>
   </tr>
   <tr>
-    <td>mapNameD</td>
-    <td>String</td>
-    <td colspan="2">Map name deformatted</td>
-  </tr>
-  <tr>
     <td>mapStyle</td>
     <td>String</td>
     <td>Obsolete</td>
@@ -137,16 +126,6 @@
   <tr>
     <td>2</td>
     <td>Advanced editor with ghost blocks</td>
-  </tr>
-  <tr>
-    <td>isSimpleEdtior</td>
-    <td>Boolean</td>
-    <td colspan="2">[UnsureAboutImplementation] false if advanced, true if simple</td>
-  </tr>
-  <tr>
-    <td>hasGhostBlocks</td>
-    <td>Boolean</td>
-    <td colspan="2">[UnsureAboutImplementation] false if it does not, true if it does</td>
   </tr>
   <tr>
     <td colspan="4"></td>
@@ -186,7 +165,7 @@
   </tr>
   <tr>
     <td>Number</td>
-    <td colspan="2">Not implemented map, use (this table) for reference</td>
+    <td colspan="2">Not implemented map, use <a href="#collection-ids">this table</a> for reference</td>
   </tr>
   <tr>
     <td>decoration.author</td>
@@ -209,7 +188,7 @@
   </tr>
   <tr>
     <td>Number</td>
-    <td colspan="2">Not implemented map, use (this table) for reference</td>
+    <td colspan="2">Not implemented map, use <a href="#collection-ids">this table</a> for reference</td>
   </tr>
   <tr>
     <td>mapInfo.author</td>
@@ -335,8 +314,27 @@
     <td>String</td>
     <td colspan="2">The entire readable header data in one string, includes embedded locators for signs or horns</td>
   </tr>
+</tbody>
+</table>
+
+### gbx.js exclusive data points
+
+<table>
+<tbody>
   <tr>
-    <td colspan="4"></td>
+    <td>mapNameD</td>
+    <td>String</td>
+    <td colspan="2">Map name deformatted</td>
+  </tr>
+  <tr>
+    <td>isSimpleEdtior</td>
+    <td>Boolean</td>
+    <td colspan="2">Whether map was built in Simple Editor</td>
+  </tr>
+  <tr>
+    <td>hasGhostBlocks</td>
+    <td>Boolean</td>
+    <td colspan="2">Whether map has Ghost Blocks</td>
   </tr>
   <tr>
     <td>thumbnail</td>
@@ -358,7 +356,7 @@
 </tbody>
 </table>
 
-### For *.Replay.Gbx
+## For *.Replay.Gbx
 * `authorLogin` String - *ManiaPlanet:* login of the replay author, *Trackmania®:* 22 character long base 62 string
 * `authorNickname` String - *ManiaPlanet:* nickname with formatting, *Trackmania Turbo & Trackmania®:* Uplay username 
 * `authorZone` String - zone of the replay author divided with `|`
