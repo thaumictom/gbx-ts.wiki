@@ -366,15 +366,17 @@
 <tbody>
   <tr>
     <td rowspan="3">authorLogin</td>
-    <td rowspan="3">String<br></td>
-    <td colspan="2">Maniaplanet<br></td>
+    <td rowspan="3">String</td>
+    <td>Maniaplanet</td>
+    <td>Login of the map author</td>
   </tr>
   <tr>
     <td>Trackmania Turbo</td>
-    <td rowspan="2">Uplay username</td>
+    <td>24 character long base 64 string</td>
   </tr>
   <tr>
     <td>Trackmania®</td>
+    <td>22 character long base 62 string</td>
   </tr>
   <tr>
     <td rowspan="3">authorNickname</td>
