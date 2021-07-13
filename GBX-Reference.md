@@ -150,8 +150,7 @@
   </tr>
   <tr>
     <td>decoration</td>
-    <td>Object</td>
-    <td colspan="2"></td>
+    <td colspan="3">Object</td>
   </tr>
   <tr>
     <td>decoration.id</td>
@@ -337,13 +336,12 @@
     <td colspan="2">Whether map has Ghost Blocks</td>
   </tr>
   <tr>
-    <td>thumbnail</td>
+    <td rowspan="2">thumbnail</td>
     <td>Uint8Array</td>
     <td>(thumbnail: true)</td>
     <td>Thumbnail stored as Uint8Array</td>
   </tr>
   <tr>
-    <td></td>
     <td>String</td>
     <td>(thumbnail: "base64")</td>
     <td>Thumbnail stored as base 64 string</td>
@@ -357,25 +355,116 @@
 </table>
 
 ## For *.Replay.Gbx
-* `authorLogin` String - *ManiaPlanet:* login of the replay author, *Trackmania®:* 22 character long base 62 string
-* `authorNickname` String - *ManiaPlanet:* nickname with formatting, *Trackmania Turbo & Trackmania®:* Uplay username 
-* `authorZone` String - zone of the replay author divided with `|`
-* `authorVersion` Number - **obsolete** feature, always `0`
-* `authorExtraInfo` String - **obsolete** feature, always `""`
->
-* `driverLogin` String - same as `authorLogin`
-* `driverNickName` String - same as `authorNickname`
->
-* `time` Number - Replay time in ms
->
-* `mapInfo` 
-* `mapInfo.id` String - Map UID
-* `mapInfo.collection` String / Number - Environment, same as `decoration.collection`, except Stadium256 is Stadium®
-* `mapInfo.author` String - Map author, different to the `authorLogin`
-> 
-* `titleUID` String - TMStadium, TMValley, TMCanyon, TMLagoon or SMStorm: offical ManiaPlanet titlepacks, TMCE@nadeolabs or TMTurbo@nadeolabs: Trackmania Turbo, \<Name\>@\<Author\> for custom titlepacks and Trackmania: Trackmania®
+<table>
+<thead>
+  <tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th colspan="2">Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td rowspan="3">authorLogin</td>
+    <td rowspan="3">String<br></td>
+    <td colspan="2">Maniaplanet<br></td>
+  </tr>
+  <tr>
+    <td>Trackmania Turbo</td>
+    <td rowspan="2">Uplay username</td>
+  </tr>
+  <tr>
+    <td>Trackmania®</td>
+  </tr>
+  <tr>
+    <td rowspan="3">authorNickname</td>
+    <td rowspan="3">String<br></td>
+    <td>Maniaplanet<br></td>
+    <td>Nickname with formatting</td>
+  </tr>
+  <tr>
+    <td>Trackmania Turbo</td>
+    <td rowspan="2">Uplay username</td>
+  </tr>
+  <tr>
+    <td>Trackmania®</td>
+  </tr>
+  <tr>
+    <td>authorZone</td>
+    <td>String</td>
+    <td colspan="2">Zone of the author divided with |</td>
+  </tr>
+  <tr>
+    <td>authorVersion</td>
+    <td>Number</td>
+    <td>Obsolete</td>
+    <td>always 0</td>
+  </tr>
+  <tr>
+    <td>authorExtraInfo</td>
+    <td>String</td>
+    <td>Obsolete</td>
+    <td>always ""</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>driverLogin</td>
+    <td>String</td>
+    <td colspan="2">Realistically, same as `authorLogin`</td>
+  </tr>
+  <tr>
+    <td>driverNickname</td>
+    <td>String</td>
+    <td colspan="2">Realistically, same as `authorNickname`</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>time</td>
+    <td>Number</td>
+    <td colspan="2">Replay time in ms</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>mapInfo</td>
+    <td colspan="3">Object</td>
+  </tr>
+  <tr>
+    <td>mapInfo.id</td>
+    <td>String</td>
+    <td colspan="2">Map UID</td>
+  </tr>
+  <tr>
+    <td rowspan="2">mapInfo.collection</td>
+    <td>String</td>
+    <td colspan="2">Map environment</td>
+  </tr>
+  <tr>
+    <td>Number</td>
+    <td colspan="2">Map environment</td>
+  </tr>
+  <tr>
+    <td>mapInfo.author</td>
+    <td>String</td>
+    <td colspan="2">Map author (same as authorLogin)</td>
+  </tr>
+  <tr>
+    <td colspan="4"></td>
+  </tr>
+  <tr>
+    <td>titleUID</td>
+    <td>String</td>
+    <td colspan="2">TMStadium, TMValley, TMCanyon, TMLagoon or SMStorm: offical ManiaPlanet titlepacks,<br>TMCE@nadeolabs or TMTurbo@nadeolabs: Trackmania Turbo,<br>(name)@(author) for custom titlepacks and Trackmania: Trackmania®</td>
+  </tr>
+</tbody>
+</table>
 
-### Collection IDs
+## Collection IDs
 The collection ID specifies the maps environment. Taken from [this table](https://wiki.xaseco.org/wiki/Collection_ID).
 
 | Collection       | Number | Text       | Stored as | Included in gbx.js |
