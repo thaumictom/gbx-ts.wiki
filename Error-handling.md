@@ -6,7 +6,7 @@ Handle errors by using onParse(.., .., X)
 ### Error codes
 | Number | Type | Message | Description |
 |-|-|-|-|
-| 0 | | Success |
+| 0 | | OK | Success |
 | 1 | Wrong library usage | No data provided / Wrong file type | The file provided is in the wrong format. |
 | 2 | User error | Not a GBX file | The file provided was not a GBX file, thus could not be parsed. |
 | 3 | User error / Library limitation | Not a supported GBX format | The file provided GBX file was not part of a supported type (currently supported: map-, replay files). |
