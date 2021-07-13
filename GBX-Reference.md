@@ -414,12 +414,12 @@
   <tr>
     <td>driverLogin</td>
     <td>String</td>
-    <td colspan="2">Realistically, same as `authorLogin`</td>
+    <td colspan="2">Realistically, same as authorLogin</td>
   </tr>
   <tr>
     <td>driverNickname</td>
     <td>String</td>
-    <td colspan="2">Realistically, same as `authorNickname`</td>
+    <td colspan="2">Realistically, same as authorNickname</td>
   </tr>
   <tr>
     <td colspan="4"></td>
