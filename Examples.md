@@ -4,13 +4,13 @@
 To read a file from a simple input convert the target file from the input to a Uint8Array asynchronously.
 
 ```html
-<input type="file" id="myfile">
+<input type="file" id="myFile">
 ```
 
 ```javascript
-document.querySelector("#myfile").addEventListener("change", e => {
+document.querySelector("#myFile").addEventListener("change", e => {
     let file = e.target.files[0];
-    var gbx = new GBX({
+    var myGBX = new GBX({
         data: file,
         onParse: function(e) {
             console.log(e)
